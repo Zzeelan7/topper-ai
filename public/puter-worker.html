@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script src="https://js.puter.com/v2/"></script>
+
+<script>
+window.addEventListener("message", async (event) => {
+    if (!event.data || event.data.type !== "ASK_AI") return;
+
+    try {
+        const response = await puter.ai.chat(event.data.prompt, {
+            model: "gpt-5-nano"
+        });
+
+        parent.postMessage({
+            type: "AI_RESPONSE",
+            text: response?.message || response?.text || response
+        }, "*");
+
+    } catch (err) {
+        parent.postMessage({
+            type: "AI_RESPONSE",
+            text: "AI failed to respond."
+        }, "*");
+    }
+});
+</script>
+</body>
+</html>
